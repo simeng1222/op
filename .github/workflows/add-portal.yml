@@ -1,0 +1,31 @@
+name: Add stardust portal to homepage
+
+on:
+  push:
+    paths:
+      - '.github/workflows/add-portal.yml'
+      - 'patch_portal.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Add the secret portal to index.html
+        run: python3 patch_portal.py
+      - name: Commit the updated homepage
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "Homepage already contains the portal."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Add the stardust cake secret portal to the homepage"
+          git push
