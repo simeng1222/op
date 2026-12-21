@@ -1,0 +1,24 @@
+name: Remove one-time portal deployment helpers
+
+on:
+  push:
+    paths:
+      - '.github/workflows/remove-helpers.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Remove helper files
+        run: |
+          git rm -f --ignore-unmatch patch_portal.py .github/workflows/add-portal.yml .github/workflows/remove-helpers.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remove one-time portal deployment helpers"
+          git push
